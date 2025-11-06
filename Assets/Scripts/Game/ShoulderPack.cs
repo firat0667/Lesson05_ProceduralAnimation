@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,6 +34,7 @@ namespace Game
 
             // get directon
             Vector3 vToTarget = Target - transform.position;
+            // change from world spaace  to local space
             Vector3 vLocalDirection = transform.InverseTransformDirection(vToTarget);
 
             // limit the direction
@@ -46,3 +47,12 @@ namespace Game
         }
     }
 }
+
+/*
+| Function | What it converts                                  | Affected by position & scale?       |
+| ----------------------------- | ------------------------------------------------- | ----------------------------------- |
+| `TransformPoint()`            | Converts a **local point** to **world space**     | ✔️ Yes (position & scale affect it) |
+| `TransformDirection()`        | Converts a **local direction** to **world space** | ❌ No (only rotation affects it)     |
+| `InverseTransformPoint()`     | Converts a **world point** to **local space**     | ✔️ Yes (position & scale affect it) |
+| `InverseTransformDirection()` | Converts a **world direction** to **local space** | ❌ No (only rotation affects it)     |
+*/
