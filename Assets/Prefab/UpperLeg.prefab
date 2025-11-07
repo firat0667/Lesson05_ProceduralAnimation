@@ -738,14 +738,10 @@ MonoBehaviour:
   - {x: -90, y: 0, z: 0}
   - {x: 0, y: -90, z: 90}
   - {x: 0, y: 0, z: 0}
-  m_fStepTrigger: 2
+  m_fStepTrigger: 0.5
   m_fStepTime: 0.5
   m_fStepHeight: 2
-  m_fGroundOffset: 0.1
-  m_fRayLength: 10
-  m_groundMask:
-    serializedVersion: 2
-    m_Bits: 256
+  m_fGroundOffset: 0.5
 --- !u!1 &7282751969243002674
 GameObject:
   m_ObjectHideFlags: 0

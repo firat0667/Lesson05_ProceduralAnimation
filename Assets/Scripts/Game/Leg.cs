@@ -24,8 +24,6 @@ namespace Game
 
         [SerializeField, Range(0.1f, 2.0f)]
         public float            m_fGroundOffset = 0.5f;
-
-
         private Vector3         m_vGroundPosition;
         private bool            m_bIsStepping = false;
         private List<Leg>       m_otherLegs = new List<Leg>();
@@ -45,7 +43,7 @@ namespace Game
             get
             {
                 Transform t = Mech.transform;
-                return new Pose(t.TransformPoint(m_vGroundPosition), t.rotation);
+                return new Pose(t.TransformPoint(GetGroundPosition()), t.rotation);
             }
         }
 
@@ -100,6 +98,29 @@ namespace Game
             Foot foot = GetComponentInChildren<Foot>();
             foot?.UpdateFoot();
         }
+
+
+        private Vector3 GetGroundPosition()
+        {
+            Vector3 forwardOffset = m_bones[2].forward * 2f;   
+            Vector3 heightOffset = Vector3.up * 0.1f;            
+            Vector3 start = m_bones[2].position + forwardOffset + heightOffset;
+
+            if (Physics.Raycast(start, Vector3.down, out RaycastHit hit, 5f, LayerMask.GetMask("Ground")))
+            {
+                Vector3 targetPos = hit.point + Vector3.up * m_fGroundOffset;
+
+                m_vGroundPosition = targetPos;
+
+                Debug.DrawLine(start, hit.point, Color.green);
+                return m_vGroundPosition;
+            }
+
+            Debug.DrawRay(start, Vector3.down * 5f, Color.red);
+            return m_vGroundPosition; 
+        }
+
+
 
         private bool ShouldStep()
         {            
